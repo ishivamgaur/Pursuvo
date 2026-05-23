@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pursuvo
 
-## Getting Started
+AI-powered job application workflow assistant for developers. Turn unstructured job posts into reviewed, personalized Gmail outreach in under 30 seconds.
 
-First, run the development server:
+## MVP workflow
+
+1. **Upload resumes** — frontend, backend, mobile, fullstack PDFs
+2. **Job input** — paste text or upload a screenshot
+3. **AI extract** — role, company, email, stack, experience level
+4. **Resume match** — best PDF selected by stack alignment
+5. **Email draft** — short, human-like outreach (tone + length controls)
+6. **Review & send** — Gmail API with PDF attachment
+7. **Track** — applied, pending, replied, interview, rejected
+
+## Stack
+
+- **Frontend:** Next.js 16, Tailwind CSS 4, custom shadcn-style UI
+- **Backend:** Next.js API routes
+- **Database:** MongoDB Atlas
+- **AI:** Groq (text) + Gemini (vision OCR)
+- **Email:** Gmail OAuth + Send API
+- **Deploy:** Vercel
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local
+# Fill in environment variables
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable               | Required        | Purpose                          |
+| ---------------------- | --------------- | -------------------------------- |
+| `MONGODB_URI`          | Recommended     | Persist resumes & applications   |
+| `GROQ_API_KEY`         | Recommended     | Job extraction, matching, emails |
+| `GEMINI_API_KEY`       | For screenshots | Vision OCR on job images         |
+| `GOOGLE_CLIENT_ID`     | For Gmail       | OAuth sign-in                    |
+| `GOOGLE_CLIENT_SECRET` | For Gmail       | OAuth sign-in                    |
+| `NEXTAUTH_SECRET`      | Yes             | Session encryption               |
+| `NEXTAUTH_URL`         | Yes             | e.g. `http://localhost:3000`     |
 
-## Learn More
+Without MongoDB, the app runs in **demo mode** with mock resumes and tracker data.
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+  app/              # Pages & API routes
+  components/
+    layout/         # AppHeader, AppFooter, WorkflowSteps
+    marketing/      # Landing sections
+    ui/             # Button, Card, Input, Dialog, …
+  lib/              # AI, auth, database
+  models/           # Mongoose schemas
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy (Vercel)
 
-## Deploy on Vercel
+1. Push to GitHub
+2. Import repo on Vercel
+3. Add all env vars from `.env.example`
+4. Set Google OAuth redirect: `https://your-domain.com/api/auth/callback/google`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Out of MVP scope
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- LinkedIn / browser automation
+- AI agents & auto-apply bots
+- Vector DB / ATS resume rewriting
+- Job discovery engine
+
+## License
+
+Private — Pursuvo © 2026
